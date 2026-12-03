@@ -1,0 +1,11 @@
+{
+  "name": "thought-partner-plugin",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "eval": "vally eval --suite all --workers 1 --max-retries 1"
+  },
+  "devDependencies": {
+    "@microsoft/vally-cli": "0.21.0"
+  }
+}

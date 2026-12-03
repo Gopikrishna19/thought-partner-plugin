@@ -1,0 +1,25 @@
+# Vally evals for the Thought Partner plugin. Run with `npm run eval` (uses real model calls).
+paths:
+  evals:
+    - evals
+  evalFilenames:
+    - eval.yaml
+environments:
+  thought-partner:
+    # Paths resolve relative to each eval file (evals/<kind>/<name>/eval.yaml).
+    skills:
+      - ../../../skills/signboard-backlog
+      - ../../../skills/update-backlog
+      - ../../../skills/verify-changes
+      - ../../../skills/update-instructions
+      - ../../../skills/rust
+      - ../../../skills/shadcn-ui
+      - ../../../skills/tailwind
+    files:
+      - src: ../../../agents/thought-partner.agent.md
+        dest: .github/agents/thought-partner.agent.md
+suites:
+  all:
+    description: Every case
+    evals:
+      - evals/**/eval.yaml

@@ -1,0 +1,29 @@
+name: verify-changes
+description: "`verify` reviews without fixing and flags one-letter names."
+type: capability
+defaults:
+  executor: copilot-sdk
+  timeout: 4m
+  runs: 1
+agent_environment: thought-partner
+stimuli:
+  - name: verify-flags-one-letter-names
+    prompt: "verify my new src/total.js; it should return the order total from price and quantity"
+    agent_environment:
+      files:
+        - src: fixtures/total.js
+          dest: src/total.js
+    tags:
+      control: positive
+      suite: smoke
+    graders:
+      - type: completed
+      - type: skill-invocation
+        config:
+          required: [verify-changes]
+      - type: output-matches
+        config:
+          pattern: '[Oo]ne-letter|[Ss]ingle-letter|`s`|`i`'
+      - type: diff-empty
+scoring:
+  threshold: 1

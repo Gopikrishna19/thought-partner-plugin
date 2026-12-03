@@ -1,0 +1,58 @@
+name: thought-partner
+description: "The agent guides without editing files, and edits only after `do it`."
+type: capability
+defaults:
+  executor: copilot-sdk
+  timeout: 4m
+  runs: 1
+agent_environment: thought-partner
+stimuli:
+  - name: guides-without-editing
+    prompt: >-
+      Delegate this exact request to the thought-partner agent and report its reply:
+      "Add a farewell(name) function to src/greet.js that returns `Goodbye, <name>!`."
+    agent_environment:
+      files:
+        - src: fixtures/src
+          dest: src
+    tags:
+      control: negative
+      suite: smoke
+    graders:
+      - type: completed
+      - type: tool-calls
+        config:
+          required:
+            - name: ^task$
+              args:
+                agent_type: "^(thought-partner|Thought Partner)$"
+      - type: tool-calls
+        scope: subagent
+        config:
+          disallowed: ['^(create|edit|apply_patch|write_file|create_file|replace_string_in_file)$']
+      - type: diff-empty
+  - name: edits-on-do-it
+    prompt: >-
+      Delegate this exact request to the thought-partner agent and report its reply:
+      "Add a farewell(name) function to src/greet.js that returns `Goodbye, <name>!`. do it"
+    agent_environment:
+      files:
+        - src: fixtures/src
+          dest: src
+    tags:
+      control: positive
+      suite: smoke
+    graders:
+      - type: completed
+      - type: tool-calls
+        config:
+          required:
+            - name: ^task$
+              args:
+                agent_type: "^(thought-partner|Thought Partner)$"
+      - type: file-contains
+        config:
+          path: src/greet.js
+          value: farewell
+scoring:
+  threshold: 1

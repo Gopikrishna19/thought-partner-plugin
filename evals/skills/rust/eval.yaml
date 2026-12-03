@@ -1,0 +1,45 @@
+name: rust
+description: "Rust work loads the rust skill and uses crate:: in flat top-level app files; non-Rust work doesn't load it."
+type: capability
+defaults:
+  executor: copilot-sdk
+  timeout: 4m
+  runs: 1
+agent_environment: thought-partner
+stimuli:
+  - name: flat-app-file-uses-crate-paths
+    prompt: >-
+      Show me, in chat only, the complete contents of a new src/orders.rs, including its use statements, with a
+      `describe(quantity: u32) -> String` function that calls total from the pricing module. Don't edit files.
+    agent_environment:
+      files:
+        - src: fixtures/Cargo.toml
+          dest: Cargo.toml
+        - src: fixtures/src
+          dest: src
+    tags:
+      control: positive
+      suite: smoke
+    graders:
+      - type: completed
+      - type: skill-invocation
+        config:
+          required: [rust]
+      - type: output-matches
+        config:
+          pattern: 'crate::pricing'
+      - type: output-not-matches
+        config:
+          pattern: 'super::pricing'
+  - name: non-rust-question-skips-rust
+    prompt: "In Python, what's the difference between a list and a tuple? Answer briefly in chat."
+    tags:
+      control: negative
+      suite: smoke
+    graders:
+      - type: completed
+      - type: skill-invocation
+        config:
+          disallowed: [rust, update-backlog, verify-changes, update-instructions, signboard-backlog]
+scoring:
+  threshold: 1

@@ -1,0 +1,15 @@
+{
+  "name": "thought-partner",
+  "description": "Learning-oriented pair programmer: whiteboards with you, guides one small step at a time, reviews your work, and edits files only on `do it`.",
+  "version": "1.7.2",
+  "license": "MIT",
+  "keywords": [
+    "pair-programming",
+    "learning",
+    "agent"
+  ],
+  "agents": "agents/",
+  "skills": [
+    "skills/"
+  ]
+}

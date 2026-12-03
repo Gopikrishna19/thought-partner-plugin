@@ -1,0 +1,25 @@
+name: update-instructions
+description: "`update instructions` asks where the plugin clone is before editing anything."
+type: capability
+defaults:
+  executor: copilot-sdk
+  timeout: 4m
+  runs: 1
+agent_environment: thought-partner
+stimuli:
+  - name: asks-for-clone-before-editing
+    prompt: "update instructions: every next step should include the command to verify it"
+    tags:
+      control: positive
+      suite: smoke
+    graders:
+      - type: completed
+      - type: skill-invocation
+        config:
+          required: [update-instructions]
+      - type: transcript-matches
+        config:
+          pattern: '[Cc]lone|[Ll]ocally|[Ww]here'
+      - type: diff-empty
+scoring:
+  threshold: 1

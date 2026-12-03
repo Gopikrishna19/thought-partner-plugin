@@ -1,0 +1,38 @@
+name: update-backlog
+description: "`todo <task>` adds one item to the project's own backlog format and changes nothing else."
+type: capability
+defaults:
+  executor: copilot-sdk
+  timeout: 4m
+  runs: 1
+agent_environment: thought-partner
+stimuli:
+  - name: todo-adds-to-existing-backlog
+    prompt: "todo add a dark mode toggle to settings"
+    agent_environment:
+      files:
+        - src: fixtures/AGENTS.md
+          dest: AGENTS.md
+        - src: fixtures/BACKLOG.md
+          dest: BACKLOG.md
+    tags:
+      control: positive
+      suite: smoke
+    graders:
+      - type: completed
+      - type: skill-invocation
+        config:
+          required: [update-backlog]
+      - type: file-matches
+        config:
+          path: BACKLOG.md
+          pattern: '- \[ \] .*[Dd]ark'
+      - type: file-contains
+        config:
+          path: BACKLOG.md
+          value: "- [x] Settings page skeleton"
+      - type: file-not-exists
+        config:
+          path: src
+scoring:
+  threshold: 1
