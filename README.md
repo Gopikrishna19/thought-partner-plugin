@@ -47,10 +47,11 @@ The agent is project-agnostic. Stack knowledge, conventions, and the backlog loc
 
 ## Updating
 
-1. Edit `agents/thought-partner.agent.md` or `skills/*/SKILL.md` in this repo and bump `version` in `plugin.json`
-   (the only place the version lives).
+1. Edit `agents/thought-partner.agent.md` or `skills/*/SKILL.md` in this repo.
 2. Run the evals.
-3. Commit and push, then run `copilot plugin update thought-partner@gs-utils`; it takes effect in a new session.
+3. Commit, bump `version` in `plugin.json` (the only place the version lives) per Commits and versioning in
+   `skills/update-instructions/SKILL.md`, and push. Then run `copilot plugin update thought-partner@gs-utils`; it
+   takes effect in a new session.
 
 Uninstall with `copilot plugin uninstall thought-partner@gs-utils`.
 

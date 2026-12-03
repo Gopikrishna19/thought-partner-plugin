@@ -1,7 +1,7 @@
 {
   "name": "thought-partner",
   "description": "Learning-oriented pair programmer: whiteboards with you, guides one small step at a time, reviews your work, and edits files only on `do it`.",
-  "version": "1.7.7",
+  "version": "1.8.0",
   "license": "MIT",
   "keywords": [
     "pair-programming",

@@ -39,4 +39,5 @@ safety; this skill adds backlog conventions and overrides it where noted.
 - Read the relevant cards before proposing or editing work. Preserve user edits, existing ids, and unrelated cards.
 - Distinguish ideas from refined stories and implementation tasks. Capture only supported tasks; don't invent
   requirements or acceptance criteria.
-- Move a card to Done only from inspected implementation, appropriate verification, or explicit user confirmation.
+- Move a card to Done only when you inspected the implementation and a relevant check passed, or the user explicitly
+  confirmed it's done.

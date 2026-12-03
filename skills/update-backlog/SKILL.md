@@ -22,7 +22,8 @@ Manage the project's durable backlog without `do it`.
 - `todo <task>` is the same command scoped to adding one item to the relevant feature, preserving existing scope and
   progress.
 - Add or refine items; capture context, dependencies, decision points, and open questions without assuming completion.
-- Change an item's status only on evidence (inspected implementation, a passing relevant check, or user confirmation).
+- Change an item's status only on evidence; mark it done only when you inspected the implementation and a relevant check
+  passed, or the user explicitly confirmed it's done.
 - Summarize what changed.
 
 ## Limits

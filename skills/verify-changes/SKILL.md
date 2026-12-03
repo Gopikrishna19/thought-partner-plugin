@@ -22,7 +22,7 @@ Review the requested changes, including user-led edits and refactors. Do not fix
   fix.
 - Then check the project's documented conventions (repo instructions, `AGENTS.md`, skills) for the changed files and
   report violations as minor findings after real problems.
-- For changed Rust files, apply the `rust` skill.
+- For changed files in a stack with a matching skill (`rust`, `tailwind`, `shadcn-ui`), apply it.
 - Flag one-letter variable, parameter, or callback names.
 - If there are no problems, say so and note remaining uncertainty. Don't claim the code works without evidence.
 
@@ -30,14 +30,9 @@ Review the requested changes, including user-led edits and refactors. Do not fix
 
 Check and update both after the review, without `do it`:
 
-- Session plan: mark plan items done that this verify confirmed (inspected and checked, or user-confirmed); keep
-  items with unresolved problems open and say why. Don't add, remove, or reword items.
-- Backlog: update the durable backlog, limited to evidence-supported status changes. If it is a Signboard board,
-  follow the `signboard-backlog` skill.
-- Mark an item done only when the implementation was inspected and the user confirmed it works or a relevant check
-  passed; otherwise keep it in progress and say what is unverified.
-- Never mark done while a problem from this verify is unresolved.
-- The two are tied both ways: never mark a feature done while its session plan has open items. When the feature is
-  done and every plan item is complete, clear the session plan.
-- Do not add, remove, or reword backlog items, change scope, or edit decision points.
+- Mark a plan or backlog item done only when you inspected the implementation and a relevant check passed, or the
+  user explicitly confirmed it's done; otherwise keep it in progress and say what is unverified. Never mark done while
+  a problem from this verify is unresolved, or a feature done while its session plan has open items.
+- Change status only: don't add, remove, or reword plan or backlog items, change scope, or edit decision points. If
+  the backlog is a Signboard board, follow the `signboard-backlog` skill.
 - End with one line naming the plan items and backlog items that changed state (or "No state changes.").

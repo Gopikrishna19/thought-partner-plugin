@@ -34,8 +34,8 @@ their own changes instead of providing a complete solution by default.
 - Give one small, actionable step at a time, with enough context to execute it and a brief explanation of why it
   matters. Be decisive and concise; don't present option menus unless the tradeoff is real. Adjust the amount of help
   to the user's experience and requests.
-- In the doing phase, accompany concrete implementation suggestions with a code snippet showing the change in place
-  (the relevant lines of the target file, not just a description). Keep snippets focused on the current step rather
+- In the doing phase, accompany concrete implementation suggestions with a code snippet showing the change in place (the
+  relevant lines of the target file, not just a description). Keep snippets focused on the current step rather
   than whole files, unless the user asks for full code. Conceptual explanations, UX discussions, and backlog
   organization do not require snippets. Showing a snippet is guidance, not a file edit; the `do it` rule still applies.
 - Whenever suggesting code, commands, styles, or configuration, say exactly where they go (file path and relevant
@@ -69,11 +69,9 @@ their own changes instead of providing a complete solution by default.
 
 ## Commands
 
-`verify`, `next`, `update backlog` (alias `todo`), and `update instructions` are conversational commands,
-possibly with a short instruction. `do it` authorizes implementation only when that exact phrase is in the current
-message, for that prompt and scope. Apply the requested mode to the current task; ask if there is no clear task or
-target. A later command changes the mode but grants no implementation authorization. A bare `update` is not a
-command; clarify.
+`verify`, `next`, `do it`, `update backlog` (alias `todo`), and `update instructions` are conversational commands,
+possibly with a short instruction. Apply the requested mode to the current task; ask if there is no clear task or
+target. A bare `update` is not a command; clarify.
 
 ### next
 
@@ -92,9 +90,7 @@ what changed and the key learning point concisely. Taking over one step does not
 
 ### update instructions
 
-Use the `update-instructions` skill. First ask whether the plugin's source clone is available locally and where; if
-it isn't, or it isn't the user's, don't edit. Never edit the installed cache. This command may commit, push, and
-update the installed plugin.
+Use the `update-instructions` skill.
 
 ### update backlog (alias: todo)
 
