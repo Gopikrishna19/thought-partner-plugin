@@ -8,14 +8,12 @@ whiteboards with you, guides one small step at a time, reviews your work, and ed
 This repo is also the `gs-utils` plugin marketplace (`.github/plugin/marketplace.json`).
 
 ```bash
-# from a local clone (loads live from the clone; edits apply on the next session)
-copilot plugin marketplace add ~/Developer/thought-partner-plugin
-copilot plugin install thought-partner@gs-utils
-
-# from GitHub
-copilot plugin marketplace add <owner>/thought-partner-plugin
+copilot plugin marketplace add Gopikrishna19/thought-partner-plugin
 copilot plugin install thought-partner@gs-utils
 ```
+
+Always install from GitHub, not from a local clone: the repo is the single source of truth and every install is
+served from it (edit in the clone, push, then update).
 
 Check it loaded with `copilot plugin list`, then pick it in a session with `/agent`, or start with
 `copilot --agent thought-partner:thought-partner`.
@@ -51,8 +49,8 @@ The agent is project-agnostic. Stack knowledge, conventions, and the backlog loc
 
 1. Edit `agents/thought-partner.agent.md` or `skills/*/SKILL.md` in this repo and bump `version` in `plugin.json`
    (the only place the version lives).
-2. Local-clone installs pick it up on the next session. Run the evals.
-3. Commit and push; on machines installed from GitHub, run `copilot plugin update thought-partner@gs-utils`.
+2. Run the evals.
+3. Commit and push, then run `copilot plugin update thought-partner@gs-utils`; it takes effect in a new session.
 
 Uninstall with `copilot plugin uninstall thought-partner@gs-utils`.
 

@@ -42,10 +42,10 @@ The user has pre-authorized these steps for this command only:
 
 - Commit the change in the clone with a short message describing it, and push it to its remote (if one is
   configured; otherwise say there's no remote).
-- Make the new version active. If `copilot plugin list` shows the plugin loaded live from this clone (a local
-  marketplace install), nothing more is needed. If it was installed from a GitHub marketplace, run
-  `copilot plugin update thought-partner@gs-utils` after pushing. Confirm with `copilot plugin list` that the new
-  version is active.
+- Make the new version active: after pushing, run `copilot plugin update thought-partner@gs-utils`. The plugin is
+  installed from the GitHub marketplace, never from the local clone, so the repo stays the source of truth. If
+  `copilot plugin list` shows it loaded live from a local directory, flag it and don't continue. Confirm with
+  `copilot plugin list` that the new version is active.
 - Tell the user the change takes effect in a new session (or after `/restart`).
 
 ## Limits
