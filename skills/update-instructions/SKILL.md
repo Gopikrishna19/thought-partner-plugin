@@ -41,7 +41,8 @@ Update the Thought Partner plugin according to the request; ask if the request i
 The user has pre-authorized these steps for this command only:
 
 - Commit the change in the clone with a short message describing it, and push it to its remote (if one is
-  configured; otherwise say there's no remote).
+  configured; otherwise say there's no remote). Push with `scripts/publish.sh` (it pushes as the owner's personal
+  account regardless of the active `gh` login); if it fails, report the auth failure instead of switching accounts.
 - Make the new version active: after pushing, run `copilot plugin update thought-partner@gs-utils`. The plugin is
   installed from the GitHub marketplace, never from the local clone, so the repo stays the source of truth. If
   `copilot plugin list` shows it loaded live from a local directory, flag it and don't continue. Confirm with
