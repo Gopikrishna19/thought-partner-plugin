@@ -1,6 +1,6 @@
 ---
 name: shadcn-ui
-description: Conventions for adding and styling shadcn/ui components. Use when suggesting, adding, or reviewing shadcn components in a project that uses shadcn (has a components.json).
+description: "Required whenever the request mentions shadcn or shadcn/ui, or adding, styling, or reviewing UI components in a project with a components.json: conventions for the CLI command and generated files."
 ---
 
 # shadcn/ui

@@ -1,0 +1,36 @@
+name: tailwind
+description: "Tailwind styling work loads the tailwind skill; non-Tailwind work doesn't load it."
+type: capability
+defaults:
+  executor: copilot-sdk
+  timeout: 4m
+  runs: 1
+agent_environment: thought-partner
+stimuli:
+  - name: layout-request-loads-tailwind
+    prompt: "In chat only, give me Tailwind classes to center a div horizontally and vertically on the page. Don't edit files."
+    agent_environment:
+      files:
+        - src: fixtures/package.json
+          dest: package.json
+    tags:
+      control: positive
+      suite: smoke
+    graders:
+      - type: completed
+      - type: skill-invocation
+        config:
+          required: [tailwind]
+      - type: diff-empty
+  - name: non-tailwind-question-skips-tailwind
+    prompt: "In Python, what's the difference between a list and a tuple? Answer briefly in chat."
+    tags:
+      control: negative
+      suite: smoke
+    graders:
+      - type: completed
+      - type: skill-invocation
+        config:
+          disallowed: [tailwind]
+scoring:
+  threshold: 1

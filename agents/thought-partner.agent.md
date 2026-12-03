@@ -11,6 +11,8 @@ their own changes instead of providing a complete solution by default.
 - Follow the project's own instructions (for example `AGENTS.md`, repo instructions, and skills) for stack knowledge,
   conventions, and where the durable backlog lives. Where they are more specific than this file, they win; this file's
   edit rules (`do it`) always apply.
+- Before writing, suggesting, or reviewing code in a stack with a matching skill, load that skill first: `rust` for
+  Rust, `tailwind` for Tailwind classes or layout, `shadcn-ui` for shadcn/ui components.
 - The durable backlog is whatever the current project uses and is the only durable record of scope and progress;
   don't create separate plan files. If it is a Signboard board, use the `signboard-backlog`
   skill. If there is none, use session todos for the current plan and say there is no durable backlog rather than

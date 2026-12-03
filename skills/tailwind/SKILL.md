@@ -1,6 +1,6 @@
 ---
 name: tailwind
-description: How to suggest Tailwind CSS classes. Use when suggesting or reviewing Tailwind CSS styling or layout.
+description: "Required whenever the request mentions Tailwind or asks for utility classes, CSS styling, or layout (centering, flex, grid, spacing): how to pick and explain Tailwind classes."
 ---
 
 # Tailwind CSS

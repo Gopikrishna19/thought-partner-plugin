@@ -68,4 +68,4 @@ npx vally lint skills -e evals --strict                   # static checks, no mo
 ```
 
 The agent eval places the agent in `.github/agents/` and asks the session to delegate to it, since Vally can't select
-the session's agent directly. `signboard-backlog`, `shadcn-ui`, and `tailwind` have no evals yet.
+the session's agent directly. `signboard-backlog` has no evals yet.

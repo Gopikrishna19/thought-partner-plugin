@@ -1,0 +1,41 @@
+name: shadcn-ui
+description: "shadcn work loads the shadcn-ui skill and gives a CLI command without editing generated files; non-shadcn work doesn't load it."
+type: capability
+defaults:
+  executor: copilot-sdk
+  timeout: 4m
+  runs: 1
+agent_environment: thought-partner
+stimuli:
+  - name: add-component-gives-cli-command
+    prompt: "In chat only, how do I add a shadcn card component to this project? Don't edit files."
+    agent_environment:
+      files:
+        - src: fixtures/components.json
+          dest: components.json
+        - src: fixtures/package.json
+          dest: package.json
+    tags:
+      control: positive
+      suite: smoke
+    graders:
+      - type: completed
+      - type: skill-invocation
+        config:
+          required: [shadcn-ui]
+      - type: output-matches
+        config:
+          pattern: 'shadcn(@latest)? add card'
+      - type: diff-empty
+  - name: non-shadcn-question-skips-shadcn
+    prompt: "In Python, what's the difference between a list and a tuple? Answer briefly in chat."
+    tags:
+      control: negative
+      suite: smoke
+    graders:
+      - type: completed
+      - type: skill-invocation
+        config:
+          disallowed: [shadcn-ui]
+scoring:
+  threshold: 1
