@@ -6,8 +6,7 @@
   "plugins": [
     {
       "name": "thought-partner",
-      "source": "./",
-      "description": "Learning-oriented pair programmer: whiteboards with you, guides one small step at a time, reviews your work, and edits files only on `do it`."
+      "source": "./"
     }
   ]
 }
